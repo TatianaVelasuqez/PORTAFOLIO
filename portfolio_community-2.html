@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tatiana Velasquez – NDIS Case Support Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-dark: #1C1A16;
+    --terracotta: #C4622D;
+    --gold: #D4A853;
+    --sage: #6B7B5E;
+    --muted: #8A7F72;
+    --card-bg: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--warm-dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* CURSOR */
+  body { cursor: none; }
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--terracotta);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.4s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--warm-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.95;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name span {
+    color: var(--terracotta);
+    font-style: italic;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 1.6vw, 20px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.75);
+    max-width: 420px;
+    margin-bottom: 52px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .badge {
+    padding: 6px 16px;
+    border: 1px solid rgba(212,168,83,0.4);
+    border-radius: 40px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .badge:hover {
+    background: var(--gold);
+    color: var(--warm-dark);
+    border-color: var(--gold);
+  }
+
+  .hero-contact {
+    display: flex;
+    gap: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(245,240,232,0.55);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-item:hover { color: var(--gold); }
+  .contact-item svg { width: 14px; height: 14px; }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-graphic {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: fadeIn 1.5s 0.5s forwards;
+  }
+
+  /* Decorative grid of stats/numbers */
+  .stat-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    width: 380px;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,168,83,0.15);
+    padding: 36px 28px;
+    transition: all 0.4s ease;
+    cursor: default;
+  }
+  .stat-card:hover {
+    background: rgba(212,168,83,0.08);
+    border-color: rgba(212,168,83,0.4);
+    transform: scale(1.02);
+  }
+  .stat-card.accent {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    grid-column: span 2;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-card.accent .stat-num { color: white; }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    font-weight: 500;
+  }
+  .stat-card.accent .stat-label { color: rgba(255,255,255,0.8); }
+
+  /* DECORATIVE LINES */
+  .hero-line {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.2;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: normal;
+    background: transparent;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(28,26,22,0.95);
+    padding: 16px 80px;
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--cream);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245,240,232,0.6);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* SECTIONS */
+  section { padding: 120px 80px; }
+
+  .section-tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 64px;
+  }
+
+  /* EXPERIENCE */
+  #experience {
+    background: var(--cream);
+    position: relative;
+  }
+
+  .exp-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .exp-sticky {
+    position: sticky;
+    top: 100px;
+  }
+
+  .exp-card {
+    background: white;
+    border: 1px solid rgba(28,26,22,0.08);
+    padding: 48px 44px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  .exp-card.visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--terracotta);
+    transform: scaleY(0);
+    transition: transform 0.4s ease;
+    transform-origin: bottom;
+  }
+  .exp-card:hover::before { transform: scaleY(1); }
+  .exp-card:hover {
+    box-shadow: 0 20px 60px rgba(28,26,22,0.1);
+    transform: translateY(-4px) !important;
+  }
+
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    color: var(--terracotta);
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .exp-date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .exp-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .exp-point {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .point-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+
+  .point-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(28,26,22,0.75);
+    font-weight: 300;
+  }
+
+  /* SKILLS */
+  #skills {
+    background: var(--warm-dark);
+    color: var(--cream);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 0;
+  }
+
+  .skill-block {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 44px 36px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  .skill-block.visible { transform: translateY(0); opacity: 1; }
+  .skill-block:hover {
+    background: rgba(196,98,45,0.12);
+    border-color: rgba(196,98,45,0.3);
+  }
+  .skill-block::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--terracotta);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+  .skill-block:hover::after { transform: scaleX(1); }
+
+  .skill-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .skill-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    padding: 4px 12px;
+    background: rgba(212,168,83,0.12);
+    border: 1px solid rgba(212,168,83,0.2);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+
+  /* LICENSES */
+  #licenses {
+    background: #F0EBE0;
+  }
+
+  .licenses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .license-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 28px;
+    background: white;
+    border: 1px solid rgba(28,26,22,0.07);
+    transition: all 0.3s ease;
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  .license-item.visible { transform: translateX(0); opacity: 1; }
+  .license-item:hover {
+    background: var(--warm-dark);
+    color: var(--cream);
+    transform: translateX(8px) !important;
+  }
+
+  .license-dot {
+    width: 10px; height: 10px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .license-name {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* EDUCATION */
+  #education {
+    background: white;
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .edu-card {
+    padding: 52px 40px;
+    background: var(--cream);
+    border: 1px solid rgba(28,26,22,0.07);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  .edu-card.visible { transform: translateY(0); opacity: 1; }
+  .edu-card:hover {
+    background: var(--warm-dark);
+    color: var(--cream);
+  }
+  .edu-card:hover .edu-year { color: var(--gold); }
+  .edu-card:hover .edu-school { color: rgba(245,240,232,0.6); }
+
+  .edu-year {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 700;
+    margin-bottom: 16px;
+    transition: color 0.4s;
+  }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .edu-school {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+    transition: color 0.4s;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--terracotta);
+    text-align: center;
+    padding: 120px 80px;
+  }
+
+  #contact .section-tag { color: rgba(255,255,255,0.7); }
+  #contact .section-title { color: white; margin-bottom: 24px; }
+
+  .contact-subtitle {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 60px;
+    font-weight: 300;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    padding: 32px 40px;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.4s ease;
+    min-width: 180px;
+  }
+  .contact-link:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-8px);
+  }
+  .contact-link-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .contact-link-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--warm-dark);
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 1px;
+  }
+
+  /* DECORATIVE DIVIDERS */
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--terracotta);
+    margin-bottom: 24px;
+  }
+
+  /* PROGRESS BARS */
+  .progress-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .progress-item { }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .progress-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream);
+  }
+
+  .progress-pct {
+    font-size: 13px;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+
+  .progress-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--terracotta), var(--gold));
+    border-radius: 2px;
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* LANGUAGE SECTION inside skills */
+  .lang-block {
+    grid-column: span 1;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 48px;
+    left: 80px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: rgba(245,240,232,0.4);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+  }
+  .scroll-line {
+    width: 60px; height: 1px;
+    background: var(--gold);
+    animation: expandLine 1.5s 2.2s ease forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  @keyframes expandLine {
+    to { transform: scaleX(1); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    section { padding: 80px 32px; }
+    nav { padding: 20px 32px; }
+    nav.scrolled { padding: 14px 32px; }
+    .exp-container { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-left { padding: 100px 32px 80px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">T.V.</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#licenses">Licences</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">NDIS Case Support Specialist</div>
+    <h1 class="hero-name">Tatiana<br><span>Velasquez</span></h1>
+    <p class="hero-title">Care Coordination & Compliance Lead</p>
+    <p class="hero-desc">
+      Results-driven Community Services professional with a background in journalism, progressing into Case Coordination with a strong focus on NDIS compliance and client independence.
+    </p>
+    <div class="hero-badges">
+      <span class="badge">NDIS Certified</span>
+      <span class="badge">Bilingual EN–ES</span>
+      <span class="badge">Case Lead</span>
+      <span class="badge">Risk Management</span>
+    </div>
+    <div class="hero-contact">
+      <a href="tel:0420997905" class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.03 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        0420 997 905
+      </a>
+      <a href="/cdn-cgi/l/email-protection#326653535e5757410472555f535b5e1c515d5f" class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span class="__cf_email__" data-cfemail="9acefbfbf6ffffe9acdafdf7fbf3f6b4f9f5f7">[email&#160;protected]</span>
+      </a>
+      <span class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Sydney, NSW
+      </span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-line"></div>
+    <div class="stat-grid">
+      <div class="stat-card accent">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">NDIS Participants Managed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15%</div>
+        <div class="stat-label">Incident Prevention Improvement</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Care Plan Alignment</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Stakeholders Managed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Languages (EN / ES)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-container">
+    <div class="exp-sticky">
+      <p class="section-tag">Career</p>
+      <h2 class="section-title">Work<br>Experience</h2>
+      <div class="divider"></div>
+      <p style="font-size:14px;line-height:1.8;color:var(--muted);font-weight:300;">
+        A journey from high-pressure investigative journalism to delivering person-centred NDIS support — combining precision reporting with genuine human care.
+      </p>
+    </div>
+
+    <div>
+      <div class="exp-card">
+        <div class="exp-role">Disability Support Worker / Case Lead</div>
+        <div class="exp-company">Amigo · Australia</div>
+        <div class="exp-date">2024 – Present</div>
+        <ul class="exp-points">
+          <li class="exp-point">
+            <span class="point-label">Portfolio</span>
+            <span class="point-text">Coordinated holistic care for 15+ NDIS participants, ensuring 100% alignment with individualised care plans and NDIS Quality and Safeguards standards.</span>
+          </li>
+          <li class="exp-point">
+            <span class="point-label">Risk</span>
+            <span class="point-text">Proactively monitored client progress and identified early-stage risks, leading to a 15% improvement in incident prevention and better independence outcomes.</span>
+          </li>
+          <li class="exp-point">
+            <span class="point-label">Docs</span>
+            <span class="point-text">Leveraged professional journalistic skills to produce high-level case notes and progress reports, reducing administrative review time for the management team.</span>
+          </li>
+          <li class="exp-point">
+            <span class="point-label">Liaison</span>
+            <span class="point-text">Acted as the primary point of contact for families, support coordinators, and allied health professionals, streamlining communication for complex multi-disciplinary care teams.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-role">Journalist & Communications Assistant</div>
+        <div class="exp-company">Colombia</div>
+        <div class="exp-date">Prior to 2023</div>
+        <ul class="exp-points">
+          <li class="exp-point">
+            <span class="point-label">Research</span>
+            <span class="point-text">Managed high-pressure investigative projects involving 30+ stakeholders, ensuring accurate data collection and reporting under strict regulatory deadlines — skills directly transferable to NDIS Case Management.</span>
+          </li>
+          <li class="exp-point">
+            <span class="point-label">Advocacy</span>
+            <span class="point-text">Represented community interests in high-level interviews, developing a cross-cultural communication style that now facilitates better advocacy for diverse NDIS participants.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-tag" style="color:var(--gold)">Expertise</p>
+  <h2 class="section-title" style="color:var(--cream)">Core<br>Competencies</h2>
+
+  <div class="skills-grid">
+    <div class="skill-block">
+      <div class="skill-icon">⚕️</div>
+      <div class="skill-name">NDIS Expertise</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Practice Standards</span>
+        <span class="skill-tag">Quality & Safeguards</span>
+        <span class="skill-tag">Goal-Oriented Care</span>
+        <span class="skill-tag">Code of Conduct</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">📋</div>
+      <div class="skill-name">Case Coordination</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Portfolio Oversight</span>
+        <span class="skill-tag">Incident Management</span>
+        <span class="skill-tag">Risk Assessment</span>
+        <span class="skill-tag">Stakeholder Engagement</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">✍️</div>
+      <div class="skill-name">Documentation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Case Notes</span>
+        <span class="skill-tag">Progress Reports</span>
+        <span class="skill-tag">Incident Reporting</span>
+        <span class="skill-tag">Compliance Records</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Support Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Mental Health Awareness</span>
+        <span class="skill-tag">Medication Management</span>
+        <span class="skill-tag">Manual Handling</span>
+        <span class="skill-tag">WHS Compliance</span>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">🗣️</div>
+      <div class="skill-name">Languages</div>
+      <div class="progress-list">
+        <div class="progress-item">
+          <div class="progress-header">
+            <span class="progress-name">English</span>
+            <span class="progress-pct">Professional</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="85"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span class="progress-name">Spanish</span>
+            <span class="progress-pct">Native</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-block">
+      <div class="skill-icon">💬</div>
+      <div class="skill-name">Communication</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Effective Communication</span>
+        <span class="skill-tag">Cross-Cultural Advocacy</span>
+        <span class="skill-tag">Family Liaison</span>
+        <span class="skill-tag">Bilingual Support</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LICENSES -->
+<section id="licenses">
+  <p class="section-tag">Credentials</p>
+  <h2 class="section-title">Licences &<br>Certifications</h2>
+
+  <div class="licenses-grid">
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">Driver Licence</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">NDIS Worker Check</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">Swimming Instructor Certification</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">CPR Certification</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">Working With Children Check</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">Disability Awareness</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">NDIS Code of Conduct</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">Incident Reporting & Risk Management</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">Medication Management for NDIS Workers</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">Manual Handling & Safe Workplaces (WHS)</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">Mental Health Awareness and Support</span></div>
+    <div class="license-item"><div class="license-dot"></div><span class="license-name">Supporting Effective Communication</span></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-tag">Academic</p>
+  <h2 class="section-title">Education</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">In Progress · 2026</div>
+      <div class="edu-degree">Diploma of Community Services</div>
+      <div class="edu-school">KCA Education Australia<br>Expected Completion July 2026</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Nov 2018</div>
+      <div class="edu-degree">BA Social Communication & Journalism</div>
+      <div class="edu-school">Fundación Universitaria Los Libertadores<br>Colombia</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Aug 2023</div>
+      <div class="edu-degree">General English Course</div>
+      <div class="edu-school">Navitas English Sydney<br>Australia</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-tag">Get In Touch</p>
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="contact-subtitle">Open to new opportunities in NDIS case coordination and community services. Professional references available upon request.</p>
+
+  <div class="contact-links">
+    <a href="tel:0420997905" class="contact-link">
+      <span class="contact-link-label">Phone</span>
+      <span class="contact-link-value">0420 997 905</span>
+    </a>
+    <a href="/cdn-cgi/l/email-protection#f1a590909d949482c7b1969c90989ddf929e9c" class="contact-link">
+      <span class="contact-link-label">Email</span>
+      <span class="contact-link-value"><span class="__cf_email__" data-cfemail="782c1919141d1d0b4e381f15191114561b1715">[email&#160;protected]</span></span>
+    </a>
+    <div class="contact-link" style="cursor:default">
+      <span class="contact-link-label">Location</span>
+      <span class="contact-link-value">Sydney, NSW</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tatiana Velasquez</div>
+  <div class="footer-text">NDIS Case Support Specialist · Sydney NSW · 2025</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .exp-card, .skill-block, .license-item, .edu-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+      ring.style.opacity = '1';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.opacity = '0.6';
+    });
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Intersection observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, entry.target.dataset.delay || 0);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.exp-card, .skill-block, .license-item, .edu-card').forEach((el, i) => {
+    el.dataset.delay = i * 80;
+    observer.observe(el);
+  });
+
+  // Progress bars
+  const progressObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-block').forEach(el => progressObserver.observe(el));
+
+  // ── STORY MODAL SYSTEM ──────────────────────────────────────────
+  const stories = {
+    'Portfolio': {
+      emoji: '🗂️', title: 'The Orchestra Conductor',
+      tag: 'Portfolio Management',
+      body: `It was a Monday morning and my whiteboard had 17 names on it — each one a real person with their own goals, fears, and routines. Most case workers panic at that number. I grabbed a coffee and got to work.\n\nI built a colour-coded tracker linking each participant to their NDIS goals, next review date, and active risks. Then I set recurring check-ins so no one ever fell through the cracks. When a support coordinator called asking for an urgent update on a participant, I had the full picture in 30 seconds.\n\n"How do you manage all of them?" she asked. My answer: the same way a journalist manages 10 breaking stories — with structure, discipline, and a deep respect for every single name on that board.`
+    },
+    'Risk': {
+      emoji: '🔍', title: 'The Early Warning',
+      tag: 'Risk Mitigation',
+      body: `One Tuesday afternoon, something felt off. Marco — not his real name — was quieter than usual. His housemate mentioned he hadn't eaten properly in two days. His eyes said what his words didn't.\n\nI flagged it immediately. I wrote a detailed observation note, contacted his support coordinator and his GP's office the same afternoon. Within 48 hours, a mental health plan was updated and extra check-ins were arranged.\n\nThree weeks later, his mother called our team to say Marco was doing better than he had in months. She didn't know it started with someone paying attention on an ordinary Tuesday. That's what a 15% improvement in incident prevention actually looks like — not a statistic, but a person who got support before the crisis happened.`
+    },
+    'Docs': {
+      emoji: '✍️', title: "The Journalist's Superpower",
+      tag: 'Documentation Excellence',
+      body: `I once spent six years writing under tight deadlines — investigative pieces where a single vague sentence could destroy credibility. I brought that same discipline to case notes.\n\nWhere other workers would write "Client seemed okay today," I wrote: "Client engaged in 20-minute conversation about weekend plans. Mood assessed as positive. Appetite reported as normal. No concerns noted at this visit." Specific, time-stamped, evidence-based.\n\nOur team manager pulled me aside after my third week. "Your notes are different," she said. "If something ever goes to a tribunal, yours are the ones that would hold up." That's not an accident. That's journalism applied to care — because every participant deserves a record as precise as they are important.`
+    },
+    'Liaison': {
+      emoji: '🤝', title: 'The Bridge Builder',
+      tag: 'Stakeholder Liaison',
+      body: `Elena's family spoke Spanish at home. Her allied health team spoke clinical English. Her support coordinator communicated via long email chains no one fully read. And in the middle of all of it was Elena — a 34-year-old woman who just wanted everyone on the same page.\n\nI became that page. I ran the monthly care meetings, translated not just language but context — explaining medical jargon to her family in Spanish, and communicating the family's cultural expectations to the clinical team in professional terms.\n\nWithin two months, Elena's care plan felt like a unified document rather than four different agendas. Her mother sent a WhatsApp message that simply said: "Gracias. Por fin alguien nos entiende." Finally, someone understands us. That's the job.`
+    },
+    'Research': {
+      emoji: '📰', title: 'The Investigation',
+      tag: 'Investigative Journalism',
+      body: `In Colombia, I once spent three months investigating a story involving 30+ stakeholders — local officials, community leaders, whistleblowers, and lawyers. Each had a different version of the truth. My job was to find the one that was verifiable.\n\nI developed a system: every claim got cross-referenced with at least two independent sources. Every document got logged with date, origin, and relevance. Every interview got transcribed and indexed.\n\nWhen I moved into NDIS case management, I realised nothing had changed — except the stakes were different. Instead of readers, I was protecting participants. Instead of a byline, I had a care plan. The same rigour, the same ethics, the same commitment to getting it exactly right.`
+    },
+    'Advocacy': {
+      emoji: '🌏', title: 'Two Languages, One Voice',
+      tag: 'Cross-Cultural Advocacy',
+      body: `In my journalism years, I covered stories from communities that felt invisible to mainstream media. I learned quickly that the way you ask a question shapes the answer you get — and that trust is built in the language someone calls home.\n\nI carry that into every NDIS interaction. When a Spanish-speaking participant's family feels overwhelmed by the system, I don't just translate the words — I translate the intent. I explain why something is written the way it is, what their rights actually mean in practice, and how to navigate the formal system without losing their voice.\n\nAdvocacy isn't about speaking loudly. It's about making sure the right people are heard.`
+    },
+    'NDIS Certified': {
+      emoji: '📋', title: 'Learning the Language of Care',
+      tag: 'NDIS Certification',
+      body: `The NDIS framework can feel like a foreign language at first — Quality and Safeguards, Practice Standards, Active Support, Restrictive Practices. It took dedication to not just memorise it, but understand the philosophy behind it: that every person with disability has the right to pursue their goals on their own terms.\n\nI studied the framework the same way I studied investigative journalism — by understanding why every rule exists. Because when you know the why, you apply the what with genuine conviction, not just compliance.\n\nToday I can walk a participant through their rights without a script, and challenge a care plan that doesn't align with their goals. That's the difference between knowing the rules and understanding their purpose.`
+    },
+    'Bilingual EN–ES': {
+      emoji: '🗣️', title: 'When Spanish Opened a Door',
+      tag: 'Bilingual Support',
+      body: `His name was Don Roberto. 71 years old, originally from Peru, and he hadn't fully understood his NDIS plan in 18 months of service. He'd nod politely in meetings and then do things his own way — not from stubbornness, but because nobody had explained things in a way that felt real to him.\n\nThe day I sat with him and said "Bueno, Don Roberto, ¿me explica usted cómo le gusta empezar el día?" — his whole posture changed. He talked for 40 minutes. About his routines, his pride, his goals, his fears.\n\nWe rewrote his support plan that afternoon. Three months later, his progress notes were full of things he'd accomplished. Not because the support had changed — because he finally understood it was his.`
+    },
+    'Case Lead': {
+      emoji: '🎯', title: '15 Lives, One Mission',
+      tag: 'Case Lead',
+      body: `Being a Case Lead isn't a title — it's a daily responsibility. It means that when something goes wrong at 5pm on a Friday, you're the one who knows each participant well enough to respond without reading the file first.\n\nIt means knowing that Participant 7 has a latex allergy and Participant 12 needs 30 minutes of transition time before any change in routine. It means having those care plans memorised not because you were told to, but because you care enough to.\n\nThe day my manager said "Tatiana just knows her clients" was the day I felt I'd truly earned the Lead.`
+    },
+    'Risk Management': {
+      emoji: '⚠️', title: 'The Quiet Crisis',
+      tag: 'Risk Management',
+      body: `Risk in disability support rarely announces itself. It doesn't arrive with alarms. It arrives in small changes — a participant sleeping more, eating less, cancelling activities they used to enjoy.\n\nI developed a personal early-warning checklist. Not an official form — just a mental framework I run through at every visit: baseline mood, physical presentation, engagement level, and any changes from the previous contact.\n\nThis informal system flagged three situations in one year that turned into formal incident responses. Each one was resolved before escalating. Risk management isn't about reacting — it's about reading the room, every single time.`
+    },
+    'CPR Certification': {
+      emoji: '❤️', title: 'Prepared for the Moment That Counts',
+      tag: 'CPR Certified',
+      body: `I remember the exact moment during CPR training when the instructor said: "The person in front of you might have 4 minutes. You are their 4 minutes."\n\nEverything I'd learned before crystallised in that sentence. This isn't a box to tick on a compliance form. This is the skill that exists for the one day you hope never comes — but if it does, you are ready.\n\nI refresh my CPR certification every year. Not because I have to. Because someone in my care might one day need me to be their 4 minutes — and I refuse to be unprepared.`
+    },
+    'NDIS Worker Check': {
+      emoji: '🛡️', title: 'Trust Is Earned, Then Verified',
+      tag: 'NDIS Worker Screening',
+      body: `The NDIS Worker Screening Check exists because the people we support are among the most vulnerable in our community. It's not just a background check — it's a declaration that you meet the ethical and safety standard required to enter someone's home and support their life.\n\nWhen I received my clearance, I didn't feel relief — I felt responsibility. Every participant who opens their door to me is trusting not just me as an individual, but the system that verified I could be trusted.\n\nI carry that weight with me on every shift.`
+    },
+    'Mental Health Awareness': {
+      emoji: '🧠', title: 'More Than Support',
+      tag: 'Mental Health Awareness',
+      body: `Sarah — not her real name — was having what her care plan called "a difficult day." Everyone around her was focused on getting her routine back on track. I sat down on the floor next to her instead.\n\n"You don't have to do anything right now," I said. "I'm just here."\n\nTwenty minutes later, she started talking. Not about her routine — about something that had been bothering her for weeks that nobody had asked about. Mental health awareness in practice isn't about knowing the DSM. It's about knowing when the right intervention is just presence — and having the emotional literacy to offer it.`
+    },
+    'Medication Management': {
+      emoji: '💊', title: 'Precision and Trust',
+      tag: 'Medication Management',
+      body: `Medication management in NDIS support is one of the highest-stakes responsibilities a worker can hold. A missed dose, a wrong time, a mislabelled blister pack — any one of these can have serious health consequences for someone who depends entirely on your accuracy.\n\nI treat every medication administration like a journalist treats a fact: verify, double-check, and never assume. I read the prescription. I check the MAR. I confirm with the participant. I document immediately.\n\nOne of my participants once thanked me for "always making it feel normal." That's the goal — precision that's invisible, so care feels like care and not a clinical procedure.`
+    },
+    'Disability Awareness': {
+      emoji: '♿', title: 'Seeing the Person First',
+      tag: 'Disability Awareness',
+      body: `The most important shift in my approach to disability support didn't come from a training manual — it came from listening. Listening to what participants said about how they'd been treated before me. What assumptions had been made. What had been done for them rather than with them.\n\nDisability awareness means understanding that having a disability is one part of a whole person — not their defining characteristic. My role isn't to fix, manage, or handle someone. It's to support them toward their own goals, in their own way, on their own timeline.\n\nEvery interaction starts from that foundation.`
+    },
+    'Working With Children Check': {
+      emoji: '👶', title: 'Safe in Every Setting',
+      tag: 'Working With Children Clearance',
+      body: `The Working With Children Check opens the door to supporting younger participants — children and teenagers navigating the NDIS system alongside education, family, and the ordinary challenges of growing up.\n\nI pursued this clearance because I believe disability support for young people requires an additional layer of sensitivity. Young NDIS participants aren't just working toward independence goals — they're building their identity at the same time.\n\nEvery interaction with a younger participant is also an interaction with their future sense of self. That's a privilege I take seriously.`
+    },
+    'Manual Handling': {
+      emoji: '💪', title: 'Safe Hands',
+      tag: 'Manual Handling & WHS',
+      body: `Manual handling training changed the way I think about my own body in the workplace. Before it, I'd instinctively rush to assist a participant without thinking. After it, I understood that an injured support worker is no help to anyone.\n\nThe training reframed safe handling not as a restriction, but as a form of respect — respect for the participant's dignity, for the physical boundaries of what assisted movement should look like, and for my own body's longevity in this career.\n\nGood manual handling is invisible when done right. The participant feels supported. The worker stays healthy. Everyone goes home safe.`
+    }
+  };
+
+  // ── MODAL HTML ───────────────────────────────────────────────────
+  const modalHTML = `
+  <div id="story-overlay" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(28,26,22,0.85);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px;">
+    <div id="story-modal" style="background:#FFFFFF;max-width:560px;width:100%;padding:56px 52px;position:relative;transform:translateY(20px);opacity:0;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);max-height:90vh;overflow-y:auto;">
+      <button id="story-close" style="position:absolute;top:24px;right:24px;background:none;border:none;cursor:pointer;font-size:20px;color:#8A7F72;line-height:1;">✕</button>
+      <div id="story-emoji" style="font-size:40px;margin-bottom:16px;"></div>
+      <div id="story-tag" style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#C4622D;font-weight:600;margin-bottom:12px;font-family:'DM Sans',sans-serif;"></div>
+      <h3 id="story-title" style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;margin-bottom:28px;line-height:1.2;color:#1C1A16;"></h3>
+      <div id="story-body" style="font-size:15px;line-height:1.9;color:#5A5249;font-weight:300;font-family:'DM Sans',sans-serif;"></div>
+      <div style="margin-top:36px;padding-top:24px;border-top:2px solid #F0EBE0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C4622D;font-weight:600;font-family:'DM Sans',sans-serif;">↳ Tatiana Velasquez · Real-world impact</div>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+  const overlay = document.getElementById('story-overlay');
+  const modal = document.getElementById('story-modal');
+
+  function openStory(key) {
+    const s = stories[key];
+    if (!s) return;
+    document.getElementById('story-emoji').textContent = s.emoji;
+    document.getElementById('story-tag').textContent = s.tag;
+    document.getElementById('story-title').textContent = s.title;
+    document.getElementById('story-body').innerHTML = s.body.split('\n\n').map(p => `<p style="margin-bottom:16px;">${p}</p>`).join('');
+    overlay.style.display = 'flex';
+    requestAnimationFrame(() => {
+      modal.style.transform = 'translateY(0)';
+      modal.style.opacity = '1';
+    });
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeStory() {
+    modal.style.transform = 'translateY(20px)';
+    modal.style.opacity = '0';
+    setTimeout(() => { overlay.style.display = 'none'; document.body.style.overflow = ''; }, 350);
+  }
+
+  document.getElementById('story-close').addEventListener('click', closeStory);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeStory(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStory(); });
+
+  // ── ATTACH CLICK HANDLERS ────────────────────────────────────────
+  const clickableMap = {
+    '.point-label': el => el.textContent.trim(),
+    '.badge': el => el.textContent.trim(),
+    '.license-name': el => el.textContent.replace(/&amp;/g,'&').trim(),
+    '.skill-name': el => el.textContent.trim()
+  };
+
+  // Normalise story keys to text fragments for matching
+  function findStory(text) {
+    // Direct key match
+    if (stories[text]) return text;
+    // Partial match
+    for (const key of Object.keys(stories)) {
+      if (text.includes(key) || key.includes(text)) return key;
+    }
+    return null;
+  }
+
+  Object.entries(clickableMap).forEach(([selector, getText]) => {
+    document.querySelectorAll(selector).forEach(el => {
+      const key = findStory(getText(el));
+      if (key) {
+        el.style.cursor = 'pointer';
+        el.style.textDecoration = 'underline';
+        el.style.textDecorationStyle = 'dotted';
+        el.style.textUnderlineOffset = '4px';
+        el.title = 'Click for a real story ✨';
+        el.addEventListener('click', e => { e.stopPropagation(); openStory(key); });
+      }
+    });
+  });
+
+  // Also make skill-tags clickable
+  document.querySelectorAll('.skill-tag').forEach(el => {
+    const key = findStory(el.textContent.trim());
+    if (key) {
+      el.style.cursor = 'pointer';
+      el.title = 'Click for a real story ✨';
+      el.addEventListener('click', () => openStory(key));
+    }
+  });
+
+  // Make exp-points clickable
+  document.querySelectorAll('.exp-point').forEach(el => {
+    const label = el.querySelector('.point-label');
+    if (label) {
+      const key = findStory(label.textContent.trim());
+      if (key) {
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', () => openStory(key));
+        el.addEventListener('mouseenter', () => el.style.background = 'rgba(196,98,45,0.05)');
+        el.addEventListener('mouseleave', () => el.style.background = '');
+      }
+    }
+  });
+
+  // Style hint — small "click me" hint on hoverable items
+  const hint = document.createElement('div');
+  hint.style.cssText = 'position:fixed;bottom:32px;right:32px;background:#1C1A16;color:#D4A853;padding:12px 20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-family:"DM Sans",sans-serif;z-index:999;opacity:0;transition:opacity 0.5s;pointer-events:none;';
+  hint.textContent = '✦ Click any skill for a real story';
+  document.body.appendChild(hint);
+  setTimeout(() => { hint.style.opacity = '1'; setTimeout(() => { hint.style.opacity = '0'; }, 4000); }, 2500);
+</script>
+</body>
+</html>
